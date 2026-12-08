@@ -1,0 +1,37 @@
+[package]
+name = "symblr"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/ml-rust/symblr"
+homepage = "https://github.com/ml-rust/symblr"
+readme = "README.md"
+description = "Pure-Rust static engineering vector symbol catalog (SVG, anchor ports, metadata) for ISO 10628 P&ID, ISA-5.1, IEC 60617 electrical, and GD&T diagrams."
+keywords = ["svg", "pid", "iso-10628", "iec-60617", "engineering"]
+categories = ["graphics", "science", "data-structures"]
+exclude = [".agents/", ".claude/", ".github/", ".gitignore", "scripts/"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+json = ["dep:serde_json"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+thiserror = "2.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"

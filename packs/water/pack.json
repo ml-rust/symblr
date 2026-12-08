@@ -1,0 +1,218 @@
+{
+  "manifest": {
+    "pack_id": "org.mlrust.symblr.water",
+    "schema_version": {
+      "major": 1,
+      "minor": 0
+    },
+    "version": "0.1.0",
+    "publisher": "ML-Rust",
+    "data_license": "CC0-1.0",
+    "description": "Starter water and wastewater treatment process vector symbols aligned with ISO 10628-2 and ISA-5.1.",
+    "disciplines": ["water"]
+  },
+  "symbols": [
+    {
+      "id": "water.tank.storage",
+      "name": "Atmospheric Storage Tank",
+      "discipline": "water",
+      "category": "tank",
+      "description": "Flat-bottom atmospheric water storage tank with vented roof.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<path d=\"M12 20 L32 10 L52 20 L52 54 L12 54 Z\"/><line x1=\"16\" y1=\"34\" x2=\"48\" y2=\"34\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.1875, "y": 0.375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Inlet" },
+        { "id": "outlet", "x": 0.8125, "y": 0.75, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Outlet" }
+      ],
+      "tags": ["water", "tank", "storage", "iso-10628"]
+    },
+    {
+      "id": "water.basin.clarifier",
+      "name": "Circular Clarifier",
+      "discipline": "water",
+      "category": "treatment",
+      "description": "Sedimentation clarifier basin with center feedwell and sloped floor.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1303"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<polygon points=\"8,18 72,18 72,40 40,54 8,40\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"44\"/><line x1=\"24\" y1=\"42\" x2=\"56\" y2=\"42\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.1, "y": 0.34375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.9, "y": 0.34375, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
+        { "id": "sludge", "x": 0.5, "y": 0.84375, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Sludge" }
+      ],
+      "tags": ["water", "clarifier", "sedimentation", "iso-10628"]
+    },
+    {
+      "id": "water.filter.rapid_sand",
+      "name": "Rapid Sand Filter",
+      "discipline": "water",
+      "category": "filtration",
+      "description": "Gravity granular media filter bed with underdrain.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1311"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"12\" y=\"12\" width=\"40\" height=\"40\"/><line x1=\"12\" y1=\"28\" x2=\"52\" y2=\"28\" stroke-dasharray=\"4 3\"/><line x1=\"12\" y1=\"40\" x2=\"52\" y2=\"40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.1875, "y": 0.3125, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Inlet" },
+        { "id": "filtrate", "x": 0.8125, "y": 0.71875, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Filtrate" },
+        { "id": "backwash", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Backwash" }
+      ],
+      "tags": ["water", "filter", "filtration", "iso-10628"]
+    },
+    {
+      "id": "water.pump.dosing",
+      "name": "Chemical Dosing Pump",
+      "discipline": "water",
+      "category": "pump",
+      "description": "Positive-displacement metering pump for chemical dosing.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2305"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"16\"/><line x1=\"8\" y1=\"32\" x2=\"16\" y2=\"32\"/><line x1=\"48\" y1=\"32\" x2=\"56\" y2=\"32\"/><line x1=\"24\" y1=\"40\" x2=\"40\" y2=\"24\"/><polyline points=\"34,24 40,24 40,30\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "suction", "x": 0.125, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Suction" },
+        { "id": "discharge", "x": 0.875, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Discharge" }
+      ],
+      "tags": ["water", "pump", "dosing", "chemical", "iso-10628"]
+    },
+    {
+      "id": "water.gate.sluice",
+      "name": "Sluice Gate",
+      "discipline": "water",
+      "category": "gate",
+      "description": "Channel isolation sluice gate with vertical stem.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"24\" y=\"24\" width=\"16\" height=\"28\"/><line x1=\"32\" y1=\"24\" x2=\"32\" y2=\"10\"/><line x1=\"22\" y1=\"10\" x2=\"42\" y2=\"10\"/><line x1=\"8\" y1=\"38\" x2=\"24\" y2=\"38\"/><line x1=\"40\" y1=\"38\" x2=\"56\" y2=\"38\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "upstream", "x": 0.125, "y": 0.59375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Upstream" },
+        { "id": "downstream", "x": 0.875, "y": 0.59375, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Downstream" }
+      ],
+      "tags": ["water", "gate", "sluice", "channel"]
+    },
+    {
+      "id": "water.pump.submersible",
+      "name": "Submersible Pump",
+      "discipline": "water",
+      "category": "pump",
+      "description": "Wet-well submersible centrifugal pump.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2301"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"42\" r=\"14\"/><rect x=\"24\" y=\"14\" width=\"16\" height=\"14\"/><line x1=\"46\" y1=\"42\" x2=\"56\" y2=\"42\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "discharge", "x": 0.875, "y": 0.65625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Discharge" }
+      ],
+      "tags": ["water", "pump", "submersible", "wet-well"]
+    },
+    {
+      "id": "water.instrument.flow_meter",
+      "name": "Electromagnetic Flow Meter",
+      "discipline": "water",
+      "category": "instrument",
+      "description": "Inline electromagnetic flow meter spool.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.3.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"8\" y1=\"32\" x2=\"56\" y2=\"32\"/><circle cx=\"32\" cy=\"32\" r=\"14\"/><text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"14\" stroke=\"none\" fill=\"currentColor\">M</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.125, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "In" },
+        { "id": "outlet", "x": 0.875, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Out" },
+        { "id": "signal", "x": 0.5, "y": 0.28125, "nx": 0.0, "ny": -1.0, "direction": "signal", "label": "Signal" }
+      ],
+      "tags": ["water", "instrument", "flow", "magmeter", "isa-5.1"]
+    },
+    {
+      "id": "water.instrument.turbidity_analyzer",
+      "name": "Turbidity Analyzer (AT)",
+      "discipline": "water",
+      "category": "instrument",
+      "description": "Online optical turbidity analyzer transmitter bubble.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.1.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">AT</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "sample", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Sample" },
+        { "id": "signal", "x": 0.5, "y": 0.1875, "nx": 0.0, "ny": -1.0, "direction": "signal", "label": "Signal" }
+      ],
+      "tags": ["water", "instrument", "turbidity", "analyzer", "isa-5.1"]
+    }
+  ]
+}

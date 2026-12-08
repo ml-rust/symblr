@@ -1,0 +1,267 @@
+{
+  "manifest": {
+    "pack_id": "org.mlrust.symblr.pid",
+    "schema_version": {
+      "major": 1,
+      "minor": 0
+    },
+    "version": "0.1.0",
+    "publisher": "ML-Rust",
+    "data_license": "CC0-1.0",
+    "description": "Starter P&ID static engineering vector symbols aligned with ISO 10628-2 and ISA-5.1.",
+    "disciplines": ["pid"]
+  },
+  "symbols": [
+    {
+      "id": "pid.valve.gate",
+      "name": "Gate Valve",
+      "discipline": "pid",
+      "category": "valve",
+      "description": "Two-way isolation gate valve.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<polygon points=\"8,18 32,32 8,46\"/><polygon points=\"56,18 32,32 56,46\"/><line x1=\"32\" y1=\"32\" x2=\"32\" y2=\"12\"/><line x1=\"22\" y1=\"12\" x2=\"42\" y2=\"12\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.125, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "bidirectional", "label": "In" },
+        { "id": "outlet", "x": 0.875, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "bidirectional", "label": "Out" }
+      ],
+      "tags": ["valve", "gate", "isolation", "iso-10628"]
+    },
+    {
+      "id": "pid.valve.globe",
+      "name": "Globe Valve",
+      "discipline": "pid",
+      "category": "valve",
+      "description": "Throttling globe valve with center disc.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2102"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<polygon points=\"8,18 32,32 8,46\"/><polygon points=\"56,18 32,32 56,46\"/><circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"currentColor\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.125, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "In" },
+        { "id": "outlet", "x": 0.875, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Out" }
+      ],
+      "tags": ["valve", "globe", "throttling", "iso-10628"]
+    },
+    {
+      "id": "pid.valve.check",
+      "name": "Check Valve",
+      "discipline": "pid",
+      "category": "valve",
+      "description": "Non-return swing check valve preventing backflow.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2121"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"8\" y1=\"18\" x2=\"8\" y2=\"46\"/><line x1=\"56\" y1=\"18\" x2=\"56\" y2=\"46\"/><line x1=\"8\" y1=\"18\" x2=\"56\" y2=\"46\"/><circle cx=\"12\" cy=\"22\" r=\"3\" fill=\"currentColor\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.125, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "In" },
+        { "id": "outlet", "x": 0.875, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Out" }
+      ],
+      "tags": ["valve", "check", "non-return", "iso-10628"]
+    },
+    {
+      "id": "pid.valve.control",
+      "name": "Control Valve",
+      "discipline": "pid",
+      "category": "valve",
+      "description": "Diaphragm-actuated modulating control valve.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.4.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<polygon points=\"8,30 32,42 8,54\"/><polygon points=\"56,30 32,42 56,54\"/><line x1=\"32\" y1=\"42\" x2=\"32\" y2=\"22\"/><path d=\"M18 22 A14 14 0 0 1 46 22 Z\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.125, "y": 0.65625, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "In" },
+        { "id": "outlet", "x": 0.875, "y": 0.65625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Out" },
+        { "id": "actuator", "x": 0.5, "y": 0.125, "nx": 0.0, "ny": -1.0, "direction": "control", "label": "Actuator" }
+      ],
+      "tags": ["valve", "control", "actuator", "isa-5.1"]
+    },
+    {
+      "id": "pid.pump.centrifugal",
+      "name": "Centrifugal Pump",
+      "discipline": "pid",
+      "category": "pump",
+      "description": "Rotodynamic centrifugal pump with tangential discharge.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2301"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"36\" r=\"18\"/><line x1=\"6\" y1=\"36\" x2=\"14\" y2=\"36\"/><line x1=\"32\" y1=\"18\" x2=\"56\" y2=\"18\"/><polygon points=\"26,28 42,36 26,44\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "suction", "x": 0.09375, "y": 0.5625, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Suction" },
+        { "id": "discharge", "x": 0.875, "y": 0.28125, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Discharge" }
+      ],
+      "tags": ["pump", "centrifugal", "iso-10628"]
+    },
+    {
+      "id": "pid.vessel.pressure",
+      "name": "Vertical Pressure Vessel",
+      "discipline": "pid",
+      "category": "vessel",
+      "description": "Vertical cylindrical pressure vessel with dished heads.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1105"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 96.0 },
+        "markup": "<path d=\"M16 24 A16 12 0 0 1 48 24 L48 72 A16 12 0 0 1 16 72 Z\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "top", "x": 0.5, "y": 0.125, "nx": 0.0, "ny": -1.0, "direction": "bidirectional", "label": "Top" },
+        { "id": "bottom", "x": 0.5, "y": 0.875, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Drain" },
+        { "id": "feed", "x": 0.25, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Feed" }
+      ],
+      "tags": ["vessel", "pressure", "iso-10628"]
+    },
+    {
+      "id": "pid.exchanger.shell_and_tube",
+      "name": "Shell-and-Tube Heat Exchanger",
+      "discipline": "pid",
+      "category": "heat_exchanger",
+      "description": "General heat exchanger symbol with internal coil.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1501"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><polyline points=\"12,32 24,32 28,22 36,42 40,32 52,32\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.1875, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "In" },
+        { "id": "outlet", "x": 0.8125, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Out" }
+      ],
+      "tags": ["heat-exchanger", "thermal", "iso-10628"]
+    },
+    {
+      "id": "pid.instrument.flow_transmitter",
+      "name": "Flow Transmitter (FT)",
+      "discipline": "pid",
+      "category": "instrument",
+      "description": "Field-mounted discrete flow transmitter bubble.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.1.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">FT</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "process", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Process" },
+        { "id": "signal", "x": 0.5, "y": 0.1875, "nx": 0.0, "ny": -1.0, "direction": "signal", "label": "Signal" }
+      ],
+      "tags": ["instrument", "flow", "transmitter", "isa-5.1"]
+    },
+    {
+      "id": "pid.instrument.pressure_indicator",
+      "name": "Pressure Indicator (PI)",
+      "discipline": "pid",
+      "category": "instrument",
+      "description": "Local field-mounted pressure gauge bubble.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.1.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">PI</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "process", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Process" }
+      ],
+      "tags": ["instrument", "pressure", "indicator", "isa-5.1"]
+    },
+    {
+      "id": "pid.instrument.level_transmitter",
+      "name": "Level Transmitter (LT)",
+      "discipline": "pid",
+      "category": "instrument",
+      "description": "Field-mounted discrete level transmitter bubble.",
+      "standards": [
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.1.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"20\"/><text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">LT</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "process", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Process" },
+        { "id": "signal", "x": 0.5, "y": 0.1875, "nx": 0.0, "ny": -1.0, "direction": "signal", "label": "Signal" }
+      ],
+      "tags": ["instrument", "level", "transmitter", "isa-5.1"]
+    }
+  ]
+}
