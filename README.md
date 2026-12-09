@@ -2,11 +2,10 @@
 
 # symblr
 
-<h3>Static engineering vector symbols in Rust. Standards-indexed. Deterministic. Zero-UI.</h3>
+<h3>Engineering vector symbols in pure Rust. Standards-indexed. Zero UI lock-in.</h3>
 
 <p>
-Pure-Rust engineering symbol catalog with canonical SVG geometry, normalized anchor ports, and
-ISO 10628, ISA-5.1, IEC 60617, and GD&amp;T metadata for CAD, P&amp;ID, and technical schematic tools.
+Static SVG symbols and connection ports for P&amp;ID, water treatment, electrical, and CAD drawings.
 </p>
 
 <p>
@@ -51,21 +50,21 @@ ISO 10628, ISA-5.1, IEC 60617, and GD&amp;T metadata for CAD, P&amp;ID, and tech
   <img src="assets/catalog-preview.svg" alt="symblr engineering vector symbol packs preview" width="900">
 </p>
 
-`symblr` is a pure-Rust (`#![forbid(unsafe_code)]`) static catalog of engineering vector symbols and port metadata for piping and instrumentation diagrams (P&ID), electrical single-line diagrams (SLD), water/process schematics, and CAD/BIM drawings.
+`symblr` provides standard engineering SVG symbols and connection ports for CAD, BIM, electrical, and P&amp;ID tools.
 
-- **Pure static geometry**: Every `SymbolCard` stores a validated SVG `ViewBox`, static SVG primitives, and normalized `[0.0, 1.0]` `AnchorPort` coordinates with outward normals.
-- **Standards-indexed and deterministic**: Symbols carry structured `StandardRef` metadata (ISO 10628, ISA-5.1, IEC 60617, ISO 1101) inside a `BTreeMap`-backed `SymbolRegistry`.
-- **Zero runtime or UI coupling**: Depends only on `serde` and `thiserror` (plus optional `serde_json` under the `json` feature), with no GPU, UI, or runtime state bindings.
+- **Clean static SVG**: Every `SymbolCard` stores a checked `ViewBox`, static SVG markup, and normalized `[0.0, 1.0]` port coordinates.
+- **Standard-indexed**: Symbols carry ISO 10628, ISA-5.1, IEC 60617, and ISO 1101 metadata in a deterministic `BTreeMap`.
+- **Zero UI coupling**: Depends only on `serde` and `thiserror` (plus optional `serde_json`), with no GPU or app state.
 
 ## Symbol Packs
 
-Enable the `json` feature to load schema-validated CC0-1.0 packs (`schemas/symblr-pack.v1.schema.json`) with `SymbolCatalog::load_packs`:
+Enable `json` to load schema-checked CC0-1.0 packs (`schemas/symblr-pack.v1.schema.json`) with `SymbolCatalog::load_packs`:
 
 | Pack | Path | Standards | License | Scope |
 | --- | --- | --- | --- | --- |
-| P&amp;ID | `packs/pid/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Valves, pumps, vessels, heat exchangers, and field instruments |
-| Water | `packs/water/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Screens, grit chambers, equalization and aeration basins, diffuser grids, clarifiers, sludge thickeners, belt filter presses, blowers, submersible pumps, motorized penstocks, chemical dosing skids, UV channels, chlorine contact tanks, filters, and analyzers |
-| Electrical | `packs/electrical/pack.json` | IEC 60617 | CC0-1.0 | Single-line diagram circuit breakers, disconnectors, two-winding transformers, standby generators, busbars, variable speed drives, induction motors, and overcurrent protection relays |
+| P&amp;ID | `packs/pid/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Valves, pumps, vessels, heat exchangers, and instruments |
+| Water | `packs/water/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Screens, aeration basins, diffusers, clarifiers, blowers, pumps, penstocks, dosing, UV, and analyzers |
+| Electrical | `packs/electrical/pack.json` | IEC 60617 | CC0-1.0 | Circuit breakers, disconnectors, transformers, generators, busbars, VSDs, motors, and relays |
 
 ## Quick Start
 
@@ -76,7 +75,7 @@ cargo add symblr                  # Core catalog and built-in symbols
 cargo add symblr --features json  # JSON pack loader and SymbolCatalog
 ```
 
-Look up a built-in symbol, inspect its normalized anchor ports, and emit standalone static SVG:
+Look up a built-in valve symbol, read its ports, and emit standalone SVG:
 
 ```rust
 use symblr::{SymbolDiscipline, SymbolRegistry};
@@ -108,4 +107,4 @@ cargo test --doc --all-features
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). Data packs under `packs/` are dedicated under CC0-1.0.
+Apache-2.0. See [LICENSE](LICENSE). Data packs under `packs/` are CC0-1.0.
