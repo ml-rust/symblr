@@ -47,6 +47,10 @@ ISO 10628, ISA-5.1, IEC 60617, and GD&amp;T metadata for CAD, P&amp;ID, and tech
 
 </div>
 
+<p align="center">
+  <img src="assets/catalog-preview.svg" alt="symblr engineering vector symbol packs preview" width="900">
+</p>
+
 `symblr` is a pure-Rust (`#![forbid(unsafe_code)]`) static catalog of engineering vector symbols and port metadata for piping and instrumentation diagrams (P&ID), electrical single-line diagrams (SLD), water/process schematics, and CAD/BIM drawings.
 
 - **Pure static geometry**: Every `SymbolCard` stores a validated SVG `ViewBox`, static SVG primitives, and normalized `[0.0, 1.0]` `AnchorPort` coordinates with outward normals.
