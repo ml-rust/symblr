@@ -8,7 +8,7 @@
     "version": "0.1.0",
     "publisher": "ML-Rust",
     "data_license": "CC0-1.0",
-    "description": "Starter water and wastewater treatment process vector symbols aligned with ISO 10628-2 and ISA-5.1.",
+    "description": "Water and wastewater treatment process vector symbols aligned with ISO 10628-2 and ISA-5.1.",
     "disciplines": ["water"]
   },
   "symbols": [
@@ -39,10 +39,10 @@
     },
     {
       "id": "water.basin.clarifier",
-      "name": "Circular Clarifier",
+      "name": "Circular Secondary Clarifier",
       "discipline": "water",
       "category": "treatment",
-      "description": "Sedimentation clarifier basin with center feedwell and sloped floor.",
+      "description": "Circular secondary sedimentation clarifier basin with rotating scraper bridge, center feedwell, and sloped floor.",
       "standards": [
         {
           "organization": "ISO",
@@ -53,7 +53,7 @@
       ],
       "geometry": {
         "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
-        "markup": "<polygon points=\"8,18 72,18 72,40 40,54 8,40\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"44\"/><line x1=\"24\" y1=\"42\" x2=\"56\" y2=\"42\"/>",
+        "markup": "<polygon points=\"8,18 72,18 72,40 40,54 8,40\"/><line x1=\"8\" y1=\"12\" x2=\"72\" y2=\"12\"/><rect x=\"35\" y=\"6\" width=\"10\" height=\"6\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"48\"/><rect x=\"32\" y=\"18\" width=\"16\" height=\"10\"/><line x1=\"22\" y1=\"44\" x2=\"58\" y2=\"44\"/>",
         "default_stroke_width": 2.0
       },
       "ports": [
@@ -61,7 +61,7 @@
         { "id": "effluent", "x": 0.9, "y": 0.34375, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
         { "id": "sludge", "x": 0.5, "y": 0.84375, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Sludge" }
       ],
-      "tags": ["water", "clarifier", "sedimentation", "iso-10628"]
+      "tags": ["water", "wastewater", "clarifier", "scraper-bridge", "sedimentation", "iso-10628"]
     },
     {
       "id": "water.filter.rapid_sand",
@@ -213,6 +213,346 @@
         { "id": "signal", "x": 0.5, "y": 0.1875, "nx": 0.0, "ny": -1.0, "direction": "signal", "label": "Signal" }
       ],
       "tags": ["water", "instrument", "turbidity", "analyzer", "isa-5.1"]
+    },
+    {
+      "id": "water.screen.coarse_bar",
+      "name": "Coarse Bar Screen",
+      "discipline": "water",
+      "category": "screening",
+      "description": "Inclined coarse mechanical bar screen for headworks debris removal.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1301"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"10\" y=\"16\" width=\"44\" height=\"32\"/><line x1=\"4\" y1=\"32\" x2=\"10\" y2=\"32\"/><line x1=\"54\" y1=\"32\" x2=\"60\" y2=\"32\"/><line x1=\"20\" y1=\"48\" x2=\"28\" y2=\"16\"/><line x1=\"30\" y1=\"48\" x2=\"38\" y2=\"16\"/><line x1=\"40\" y1=\"48\" x2=\"48\" y2=\"16\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.0625, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Inlet" },
+        { "id": "outlet", "x": 0.9375, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Outlet" },
+        { "id": "screenings", "x": 0.5, "y": 0.25, "nx": 0.0, "ny": -1.0, "direction": "out", "label": "Screenings" }
+      ],
+      "tags": ["water", "wastewater", "screen", "coarse", "headworks", "iso-10628"]
+    },
+    {
+      "id": "water.screen.fine_bar",
+      "name": "Fine Bar Screen",
+      "discipline": "water",
+      "category": "screening",
+      "description": "Inclined fine bar screen for secondary solids screening.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1301"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"10\" y=\"16\" width=\"44\" height=\"32\"/><line x1=\"4\" y1=\"32\" x2=\"10\" y2=\"32\"/><line x1=\"54\" y1=\"32\" x2=\"60\" y2=\"32\"/><line x1=\"16\" y1=\"48\" x2=\"22\" y2=\"16\"/><line x1=\"22\" y1=\"48\" x2=\"28\" y2=\"16\"/><line x1=\"28\" y1=\"48\" x2=\"34\" y2=\"16\"/><line x1=\"34\" y1=\"48\" x2=\"40\" y2=\"16\"/><line x1=\"40\" y1=\"48\" x2=\"46\" y2=\"16\"/><line x1=\"46\" y1=\"48\" x2=\"52\" y2=\"16\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "inlet", "x": 0.0625, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Inlet" },
+        { "id": "outlet", "x": 0.9375, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Outlet" },
+        { "id": "screenings", "x": 0.5, "y": 0.25, "nx": 0.0, "ny": -1.0, "direction": "out", "label": "Screenings" }
+      ],
+      "tags": ["water", "wastewater", "screen", "fine", "headworks", "iso-10628"]
+    },
+    {
+      "id": "water.basin.grit_chamber",
+      "name": "Grit Chamber",
+      "discipline": "water",
+      "category": "treatment",
+      "description": "Hoppered grit removal chamber with inlet baffle and bottom grit collection.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1303"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<polygon points=\"8,16 72,16 72,36 48,54 32,54 8,36\"/><line x1=\"12\" y1=\"22\" x2=\"68\" y2=\"22\" stroke-dasharray=\"4 3\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"36\"/><line x1=\"34\" y1=\"48\" x2=\"46\" y2=\"48\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.1, "y": 0.40625, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.9, "y": 0.40625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
+        { "id": "grit", "x": 0.5, "y": 0.84375, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Grit" }
+      ],
+      "tags": ["water", "wastewater", "grit", "chamber", "headworks", "iso-10628"]
+    },
+    {
+      "id": "water.basin.equalization",
+      "name": "Equalization Basin",
+      "discipline": "water",
+      "category": "treatment",
+      "description": "Open flow equalization basin with variable liquid level and mixer.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<polyline points=\"8,14 8,54 72,54 72,14\"/><line x1=\"8\" y1=\"24\" x2=\"72\" y2=\"24\" stroke-dasharray=\"4 3\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"44\"/><line x1=\"28\" y1=\"40\" x2=\"52\" y2=\"48\"/><line x1=\"28\" y1=\"48\" x2=\"52\" y2=\"40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.1, "y": 0.46875, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.9, "y": 0.71875, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" }
+      ],
+      "tags": ["water", "wastewater", "equalization", "basin", "iso-10628"]
+    },
+    {
+      "id": "water.basin.aeration",
+      "name": "Oxidation Ditch / Aeration Basin",
+      "discipline": "water",
+      "category": "biological",
+      "description": "Loop-channel oxidation ditch and biological aeration basin with center baffle.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<rect x=\"8\" y=\"12\" width=\"64\" height=\"40\" rx=\"20\" ry=\"20\"/><line x1=\"24\" y1=\"32\" x2=\"56\" y2=\"32\"/><line x1=\"28\" y1=\"22\" x2=\"52\" y2=\"22\" stroke-dasharray=\"3 3\"/><line x1=\"28\" y1=\"42\" x2=\"52\" y2=\"42\" stroke-dasharray=\"3 3\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.1, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.9, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
+        { "id": "air", "x": 0.5, "y": 0.8125, "nx": 0.0, "ny": 1.0, "direction": "in", "label": "Air" }
+      ],
+      "tags": ["water", "wastewater", "aeration", "oxidation-ditch", "biological", "iso-10628"]
+    },
+    {
+      "id": "water.aeration.diffuser_grid",
+      "name": "Fine-Bubble Diffuser Grid",
+      "discipline": "water",
+      "category": "aeration",
+      "description": "Submerged fine-bubble aeration diffuser manifold with distributed air pads.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1401"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 48.0 },
+        "markup": "<line x1=\"8\" y1=\"36\" x2=\"72\" y2=\"36\"/><line x1=\"16\" y1=\"32\" x2=\"28\" y2=\"32\"/><line x1=\"34\" y1=\"32\" x2=\"46\" y2=\"32\"/><line x1=\"52\" y1=\"32\" x2=\"64\" y2=\"32\"/><line x1=\"22\" y1=\"36\" x2=\"22\" y2=\"32\"/><line x1=\"40\" y1=\"36\" x2=\"40\" y2=\"32\"/><line x1=\"58\" y1=\"36\" x2=\"58\" y2=\"32\"/><circle cx=\"22\" cy=\"22\" r=\"2\"/><circle cx=\"22\" cy=\"12\" r=\"2\"/><circle cx=\"40\" cy=\"22\" r=\"2\"/><circle cx=\"40\" cy=\"12\" r=\"2\"/><circle cx=\"58\" cy=\"22\" r=\"2\"/><circle cx=\"58\" cy=\"12\" r=\"2\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "air_inlet", "x": 0.1, "y": 0.75, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Air" }
+      ],
+      "tags": ["water", "wastewater", "aeration", "diffuser", "fine-bubble", "iso-10628"]
+    },
+    {
+      "id": "water.sludge.thickener",
+      "name": "Sludge Thickener",
+      "discipline": "water",
+      "category": "sludge",
+      "description": "Gravity sludge thickener tank with conical hopper and picket rake.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1303"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<polygon points=\"10,16 70,16 70,34 40,56 10,34\"/><line x1=\"40\" y1=\"8\" x2=\"40\" y2=\"48\"/><line x1=\"22\" y1=\"40\" x2=\"58\" y2=\"40\"/><line x1=\"26\" y1=\"28\" x2=\"26\" y2=\"40\"/><line x1=\"54\" y1=\"28\" x2=\"54\" y2=\"40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "feed", "x": 0.125, "y": 0.375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Feed" },
+        { "id": "supernatant", "x": 0.875, "y": 0.375, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Supernatant" },
+        { "id": "underflow", "x": 0.5, "y": 0.875, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Thickened Sludge" }
+      ],
+      "tags": ["water", "wastewater", "sludge", "thickener", "iso-10628"]
+    },
+    {
+      "id": "water.sludge.belt_filter_press",
+      "name": "Belt Filter Press / Dewatering Unit",
+      "discipline": "water",
+      "category": "sludge",
+      "description": "Mechanical sludge dewatering press with tensioned filter belts and rollers.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1314"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<rect x=\"8\" y=\"14\" width=\"64\" height=\"36\"/><circle cx=\"22\" cy=\"32\" r=\"6\"/><circle cx=\"40\" cy=\"26\" r=\"6\"/><circle cx=\"58\" cy=\"34\" r=\"6\"/><polyline points=\"16,26 40,20 64,28\"/><polyline points=\"16,38 40,32 64,40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "sludge_feed", "x": 0.1, "y": 0.375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Sludge Feed" },
+        { "id": "cake", "x": 0.9, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Cake" },
+        { "id": "filtrate", "x": 0.5, "y": 0.78125, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Filtrate" }
+      ],
+      "tags": ["water", "wastewater", "sludge", "dewatering", "belt-filter-press", "centrifuge", "iso-10628"]
+    },
+    {
+      "id": "water.blower.aeration",
+      "name": "Aeration Blower",
+      "discipline": "water",
+      "category": "blower",
+      "description": "Roots or turbo rotary aeration air blower.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2311"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<circle cx=\"32\" cy=\"32\" r=\"18\"/><line x1=\"6\" y1=\"32\" x2=\"14\" y2=\"32\"/><line x1=\"50\" y1=\"32\" x2=\"58\" y2=\"32\"/><line x1=\"20\" y1=\"18\" x2=\"48\" y2=\"26\"/><line x1=\"20\" y1=\"46\" x2=\"48\" y2=\"38\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "suction", "x": 0.09375, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Air In" },
+        { "id": "discharge", "x": 0.90625, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Air Out" }
+      ],
+      "tags": ["water", "wastewater", "blower", "roots", "turbo", "aeration", "iso-10628"]
+    },
+    {
+      "id": "water.gate.motorized_penstock",
+      "name": "Motorized Penstock / Sluice Gate",
+      "discipline": "water",
+      "category": "gate",
+      "description": "Electric motor-actuated channel penstock and sluice gate.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2101"
+        },
+        {
+          "organization": "ISA",
+          "code": "ISA-5.1",
+          "edition": "2024",
+          "clause": "Table 5.4.1"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"24\" y=\"28\" width=\"16\" height=\"28\"/><line x1=\"32\" y1=\"28\" x2=\"32\" y2=\"20\"/><circle cx=\"32\" cy=\"12\" r=\"8\"/><text x=\"32\" y=\"16\" text-anchor=\"middle\" font-size=\"10\" stroke=\"none\" fill=\"currentColor\">M</text><line x1=\"8\" y1=\"42\" x2=\"24\" y2=\"42\"/><line x1=\"40\" y1=\"42\" x2=\"56\" y2=\"42\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "upstream", "x": 0.125, "y": 0.65625, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Upstream" },
+        { "id": "downstream", "x": 0.875, "y": 0.65625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Downstream" },
+        { "id": "actuator", "x": 0.5, "y": 0.0625, "nx": 0.0, "ny": -1.0, "direction": "control", "label": "Actuator" }
+      ],
+      "tags": ["water", "wastewater", "gate", "penstock", "sluice", "motorized", "iso-10628", "isa-5.1"]
+    },
+    {
+      "id": "water.skid.chemical_dosing",
+      "name": "Chemical Dosing Skid",
+      "discipline": "water",
+      "category": "dosing",
+      "description": "Packaged chemical dosing skid with day tank and positive-displacement metering pump.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "2305"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<rect x=\"6\" y=\"10\" width=\"68\" height=\"44\" stroke-dasharray=\"4 3\"/><rect x=\"14\" y=\"18\" width=\"18\" height=\"28\"/><line x1=\"32\" y1=\"40\" x2=\"44\" y2=\"40\"/><circle cx=\"52\" cy=\"40\" r=\"8\"/><line x1=\"48\" y1=\"44\" x2=\"56\" y2=\"36\"/><line x1=\"60\" y1=\"40\" x2=\"74\" y2=\"40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "chemical_fill", "x": 0.2875, "y": 0.15625, "nx": 0.0, "ny": -1.0, "direction": "in", "label": "Fill" },
+        { "id": "dosing_out", "x": 0.925, "y": 0.625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Dosing Out" },
+        { "id": "control", "x": 0.65, "y": 0.15625, "nx": 0.0, "ny": -1.0, "direction": "control", "label": "Control" }
+      ],
+      "tags": ["water", "wastewater", "chemical", "dosing", "skid", "iso-10628"]
+    },
+    {
+      "id": "water.disinfection.uv_channel",
+      "name": "UV Disinfection Channel",
+      "discipline": "water",
+      "category": "disinfection",
+      "description": "Open-channel ultraviolet disinfection reactor with parallel lamp banks.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1401"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<rect x=\"10\" y=\"16\" width=\"60\" height=\"32\"/><line x1=\"4\" y1=\"32\" x2=\"10\" y2=\"32\"/><line x1=\"70\" y1=\"32\" x2=\"76\" y2=\"32\"/><line x1=\"18\" y1=\"22\" x2=\"62\" y2=\"22\"/><line x1=\"18\" y1=\"42\" x2=\"62\" y2=\"42\"/><text x=\"40\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" stroke=\"none\" fill=\"currentColor\">UV</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.05, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.95, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
+        { "id": "power", "x": 0.5, "y": 0.25, "nx": 0.0, "ny": -1.0, "direction": "control", "label": "Power" }
+      ],
+      "tags": ["water", "wastewater", "disinfection", "uv", "channel", "iso-10628"]
+    },
+    {
+      "id": "water.disinfection.chlorine_contact",
+      "name": "Chlorine Contact Tank",
+      "discipline": "water",
+      "category": "disinfection",
+      "description": "Serpentine baffled chlorine contact basin for plug-flow disinfection retention.",
+      "standards": [
+        {
+          "organization": "ISO",
+          "code": "ISO 10628-2",
+          "edition": "2012",
+          "clause": "1101"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 64.0 },
+        "markup": "<rect x=\"10\" y=\"12\" width=\"60\" height=\"40\"/><line x1=\"4\" y1=\"22\" x2=\"10\" y2=\"22\"/><line x1=\"70\" y1=\"42\" x2=\"76\" y2=\"42\"/><line x1=\"26\" y1=\"12\" x2=\"26\" y2=\"42\"/><line x1=\"40\" y1=\"22\" x2=\"40\" y2=\"52\"/><line x1=\"54\" y1=\"12\" x2=\"54\" y2=\"42\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "influent", "x": 0.05, "y": 0.34375, "nx": -1.0, "ny": 0.0, "direction": "in", "label": "Influent" },
+        { "id": "effluent", "x": 0.95, "y": 0.65625, "nx": 1.0, "ny": 0.0, "direction": "out", "label": "Effluent" },
+        { "id": "chlorine_dose", "x": 0.225, "y": 0.1875, "nx": 0.0, "ny": -1.0, "direction": "in", "label": "Chlorine" }
+      ],
+      "tags": ["water", "wastewater", "disinfection", "chlorine", "contact-tank", "iso-10628"]
     }
   ]
 }

@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `packs`: expand `packs/water/pack.json` with a 15-symbol wastewater and water treatment set (screens, grit chamber, equalization basin, aeration basin, diffuser grid, scraper-bridge clarifier, sludge thickener, belt filter press, aeration blower, submersible pump, motorized penstock, chemical dosing skid, UV channel, chlorine contact tank).
+- `packs`: add CC0-1.0 IEC 60617 electrical single-line diagram pack at `packs/electrical/pack.json` (`org.mlrust.symblr.electrical`) with circuit breaker, disconnector, two-winding transformer, standby generator, busbar, VSD, induction motor, and overcurrent protection relay.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

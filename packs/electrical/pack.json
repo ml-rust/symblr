@@ -1,0 +1,219 @@
+{
+  "manifest": {
+    "pack_id": "org.mlrust.symblr.electrical",
+    "schema_version": {
+      "major": 1,
+      "minor": 0
+    },
+    "version": "0.1.0",
+    "publisher": "ML-Rust",
+    "data_license": "CC0-1.0",
+    "description": "IEC 60617 single-line diagram (SLD) static engineering vector symbols for switchgear, machines, drives, and protection.",
+    "disciplines": ["electrical"]
+  },
+  "symbols": [
+    {
+      "id": "iec.switchgear.circuit_breaker",
+      "name": "Circuit Breaker",
+      "discipline": "electrical",
+      "category": "switchgear",
+      "description": "IEC 60617 single-line diagram circuit breaker with interrupting cross contact.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00287"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"20\"/><line x1=\"27\" y1=\"15\" x2=\"37\" y2=\"25\"/><line x1=\"37\" y1=\"15\" x2=\"27\" y2=\"25\"/><line x1=\"32\" y1=\"44\" x2=\"22\" y2=\"22\"/><line x1=\"32\" y1=\"44\" x2=\"32\" y2=\"58\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "line", "x": 0.5, "y": 0.09375, "nx": 0.0, "ny": -1.0, "direction": "bidirectional", "label": "Line" },
+        { "id": "load", "x": 0.5, "y": 0.90625, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Load" },
+        { "id": "trip", "x": 0.25, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "control", "label": "Trip" }
+      ],
+      "tags": ["electrical", "sld", "switchgear", "circuit-breaker", "iec-60617"]
+    },
+    {
+      "id": "iec.switchgear.disconnector",
+      "name": "Disconnector / Isolator",
+      "discipline": "electrical",
+      "category": "switchgear",
+      "description": "IEC 60617 single-line diagram off-load disconnector isolator switch.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00288"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"20\"/><line x1=\"25\" y1=\"20\" x2=\"39\" y2=\"20\"/><line x1=\"32\" y1=\"44\" x2=\"22\" y2=\"22\"/><line x1=\"32\" y1=\"44\" x2=\"32\" y2=\"58\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "line", "x": 0.5, "y": 0.09375, "nx": 0.0, "ny": -1.0, "direction": "bidirectional", "label": "Line" },
+        { "id": "load", "x": 0.5, "y": 0.90625, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Load" }
+      ],
+      "tags": ["electrical", "sld", "switchgear", "disconnector", "isolator", "iec-60617"]
+    },
+    {
+      "id": "iec.transformer.two_winding",
+      "name": "Two-Winding Transformer",
+      "discipline": "electrical",
+      "category": "transformer",
+      "description": "IEC 60617 single-line diagram two-winding power transformer.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00856"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 80.0 },
+        "markup": "<line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"16\"/><circle cx=\"32\" cy=\"30\" r=\"14\"/><circle cx=\"32\" cy=\"50\" r=\"14\"/><line x1=\"32\" y1=\"64\" x2=\"32\" y2=\"74\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "primary", "x": 0.5, "y": 0.075, "nx": 0.0, "ny": -1.0, "direction": "bidirectional", "label": "Primary" },
+        { "id": "secondary", "x": 0.5, "y": 0.925, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Secondary" }
+      ],
+      "tags": ["electrical", "sld", "transformer", "two-winding", "iec-60617"]
+    },
+    {
+      "id": "iec.machine.standby_generator",
+      "name": "Standby Generator",
+      "discipline": "electrical",
+      "category": "machine",
+      "description": "IEC 60617 single-line diagram alternating-current standby generator.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00825"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\"/><circle cx=\"32\" cy=\"34\" r=\"20\"/><text x=\"32\" y=\"36\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">G</text><path d=\"M24 44 Q28 40 32 44 T40 44\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "output", "x": 0.5, "y": 0.09375, "nx": 0.0, "ny": -1.0, "direction": "out", "label": "Output" }
+      ],
+      "tags": ["electrical", "sld", "generator", "standby", "machine", "iec-60617"]
+    },
+    {
+      "id": "iec.distribution.busbar",
+      "name": "Busbar",
+      "discipline": "electrical",
+      "category": "distribution",
+      "description": "IEC 60617 single-line diagram distribution busbar with feeder taps.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00014"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 80.0, "height": 32.0 },
+        "markup": "<line x1=\"4\" y1=\"16\" x2=\"76\" y2=\"16\" stroke-width=\"4\"/><line x1=\"20\" y1=\"16\" x2=\"20\" y2=\"28\"/><line x1=\"40\" y1=\"16\" x2=\"40\" y2=\"28\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"28\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "left", "x": 0.05, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "bidirectional", "label": "Left" },
+        { "id": "right", "x": 0.95, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "bidirectional", "label": "Right" },
+        { "id": "tap_1", "x": 0.25, "y": 0.875, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Tap 1" },
+        { "id": "tap_2", "x": 0.5, "y": 0.875, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Tap 2" },
+        { "id": "tap_3", "x": 0.75, "y": 0.875, "nx": 0.0, "ny": 1.0, "direction": "bidirectional", "label": "Tap 3" }
+      ],
+      "tags": ["electrical", "sld", "busbar", "distribution", "iec-60617"]
+    },
+    {
+      "id": "iec.drive.vsd",
+      "name": "Variable Speed Drive (VSD)",
+      "discipline": "electrical",
+      "category": "drive",
+      "description": "IEC 60617 single-line diagram AC-to-AC frequency converter / variable speed drive.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00956"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"12\" y=\"14\" width=\"40\" height=\"36\"/><line x1=\"12\" y1=\"50\" x2=\"52\" y2=\"14\"/><line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\"/><line x1=\"32\" y1=\"50\" x2=\"32\" y2=\"58\"/><path d=\"M18 26 Q21 22 24 26 T30 26\"/><path d=\"M34 40 Q37 36 40 40 T46 40\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "supply", "x": 0.5, "y": 0.09375, "nx": 0.0, "ny": -1.0, "direction": "in", "label": "Supply" },
+        { "id": "output", "x": 0.5, "y": 0.90625, "nx": 0.0, "ny": 1.0, "direction": "out", "label": "Motor" },
+        { "id": "control", "x": 0.1875, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "control", "label": "Control" }
+      ],
+      "tags": ["electrical", "sld", "vsd", "vfd", "drive", "inverter", "iec-60617"]
+    },
+    {
+      "id": "iec.machine.induction_motor",
+      "name": "Induction Motor",
+      "discipline": "electrical",
+      "category": "machine",
+      "description": "IEC 60617 single-line diagram three-phase AC induction motor.",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00829"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<line x1=\"32\" y1=\"6\" x2=\"32\" y2=\"14\"/><circle cx=\"32\" cy=\"34\" r=\"20\"/><text x=\"32\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" stroke=\"none\" fill=\"currentColor\">M</text><text x=\"32\" y=\"47\" text-anchor=\"middle\" font-size=\"10\" stroke=\"none\" fill=\"currentColor\">3~</text>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "power", "x": 0.5, "y": 0.09375, "nx": 0.0, "ny": -1.0, "direction": "in", "label": "Power" }
+      ],
+      "tags": ["electrical", "sld", "motor", "induction", "machine", "iec-60617"]
+    },
+    {
+      "id": "iec.protection.overcurrent_relay",
+      "name": "Overcurrent Protection Relay",
+      "discipline": "electrical",
+      "category": "protection",
+      "description": "IEC 60617 single-line diagram overcurrent protection relay (ANSI 50/51).",
+      "standards": [
+        {
+          "organization": "IEC",
+          "code": "IEC 60617",
+          "edition": "2012",
+          "clause": "S00478"
+        }
+      ],
+      "geometry": {
+        "view_box": { "min_x": 0.0, "min_y": 0.0, "width": 64.0, "height": 64.0 },
+        "markup": "<rect x=\"14\" y=\"14\" width=\"36\" height=\"36\"/><text x=\"32\" y=\"38\" text-anchor=\"middle\" font-size=\"16\" stroke=\"none\" fill=\"currentColor\">I&gt;</text><line x1=\"6\" y1=\"32\" x2=\"14\" y2=\"32\"/><line x1=\"50\" y1=\"32\" x2=\"58\" y2=\"32\"/>",
+        "default_stroke_width": 2.0
+      },
+      "ports": [
+        { "id": "ct_input", "x": 0.09375, "y": 0.5, "nx": -1.0, "ny": 0.0, "direction": "signal", "label": "CT" },
+        { "id": "trip_out", "x": 0.90625, "y": 0.5, "nx": 1.0, "ny": 0.0, "direction": "control", "label": "Trip" }
+      ],
+      "tags": ["electrical", "sld", "protection", "relay", "overcurrent", "iec-60617"]
+    }
+  ]
+}

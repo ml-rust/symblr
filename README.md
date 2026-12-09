@@ -60,7 +60,8 @@ Enable the `json` feature to load schema-validated CC0-1.0 packs (`schemas/symbl
 | Pack | Path | Standards | License | Scope |
 | --- | --- | --- | --- | --- |
 | P&amp;ID | `packs/pid/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Valves, pumps, vessels, heat exchangers, and field instruments |
-| Water | `packs/water/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Storage tanks, clarifiers, filters, dosing pumps, sluice gates, and analyzers |
+| Water | `packs/water/pack.json` | ISO 10628-2, ISA-5.1 | CC0-1.0 | Screens, grit chambers, equalization and aeration basins, diffuser grids, clarifiers, sludge thickeners, belt filter presses, blowers, submersible pumps, motorized penstocks, chemical dosing skids, UV channels, chlorine contact tanks, filters, and analyzers |
+| Electrical | `packs/electrical/pack.json` | IEC 60617 | CC0-1.0 | Single-line diagram circuit breakers, disconnectors, two-winding transformers, standby generators, busbars, variable speed drives, induction motors, and overcurrent protection relays |
 
 ## Quick Start
 
